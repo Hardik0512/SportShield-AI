@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SportShield AI – Digital Asset Protection</title>
+<meta name="description" content="SportShield AI protects digital sports media with cutting-edge AI-powered authenticity verification and tamper detection." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="15" stroke="url(#logoGrad)" stroke-width="2"/>
+          <path d="M16 8L20 12L16 10L12 12L16 8Z" fill="url(#logoGrad)"/>
+          <path d="M10 14L16 10L22 14V20L16 24L10 20V14Z" fill="url(#logoGrad)" opacity="0.3"/>
+          <path d="M13 16L15 18L19 14" stroke="url(#logoGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00d4ff"/>
+              <stop offset="1" stop-color="#7b2ff7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">SportShield <span class="logo-ai">AI</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#analyze">Analyze</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="nav-cta">Get Started</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      AI-Powered Protection
+    </div>
+    <h1 class="hero-title">Protecting Digital<br/><span class="gradient-text">Sports Media</span></h1>
+    <p class="hero-sub">Advanced authenticity verification for images and videos. Detect tampering, deepfakes, and manipulation with precision AI analysis.</p>
+    <div class="hero-actions">
+      <a href="#analyze" class="btn-primary">Start Analyzing <span class="btn-arrow">→</span></a>
+      <a href="#features" class="btn-ghost">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">99.7%</span><span class="stat-label">Accuracy</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">2.4s</span><span class="stat-label">Avg Analysis</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">50M+</span><span class="stat-label">Assets Verified</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="shield-card">
+      <div class="shield-icon">🛡️</div>
+      <div class="shield-lines">
+        <div class="shield-line active"></div>
+        <div class="shield-line"></div>
+        <div class="shield-line active"></div>
+      </div>
+      <div class="scan-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYZE SECTION -->
+<section class="analyze-section" id="analyze">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>Verify Your <span class="gradient-text">Sports Media</span></h2>
+      <p>Upload an image or video to instantly check its authenticity using our AI engine.</p>
+    </div>
+
+    <!-- UPLOAD ZONE -->
+    <div class="upload-wrapper">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept="image/*,video/*" hidden />
+        <div class="upload-idle" id="uploadIdle">
+          <div class="upload-icon-wrap">
+            <div class="upload-icon">📤</div>
+          </div>
+          <p class="upload-title">Drag &amp; Drop your media here</p>
+          <p class="upload-sub">Supports JPG, PNG, GIF, MP4, MOV — Max 50MB</p>
+          <button class="btn-upload" id="browseBtn">Browse Files</button>
+        </div>
+        <div class="upload-preview" id="uploadPreview" style="display:none">
+          <div class="preview-container">
+            <img id="previewImg" src="" alt="Preview" style="display:none"/>
+            <video id="previewVideo" src="" controls style="display:none"></video>
+            <div class="watermark-overlay">
+              <span class="watermark-text">SportShield AI • PENDING VERIFICATION</span>
+            </div>
+          </div>
+          <div class="preview-info">
+            <span class="file-name" id="fileName">file.jpg</span>
+            <button class="btn-remove" id="removeBtn">✕ Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-analyze" id="analyzeBtn" disabled>
+        <span class="btn-analyze-text">Analyze Content</span>
+        <span class="btn-analyze-icon">⚡</span>
+      </button>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div class="loading-state" id="loadingState" style="display:none">
+      <div class="loading-card">
+        <div class="loading-ring">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="loading-center">🔍</div>
+        </div>
+        <p class="loading-title">Analyzing Content…</p>
+        <div class="loading-steps">
+          <div class="step" id="step1">✓ Extracting metadata</div>
+          <div class="step" id="step2">✓ Running pixel analysis</div>
+          <div class="step" id="step3">✓ Checking digital signatures</div>
+          <div class="step" id="step4">✓ AI tamper detection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="result-card" id="resultCard" style="display:none">
+      <div class="result-header">
+        <div class="result-badge" id="resultBadge">
+          <span class="result-icon" id="resultIcon">✅</span>
+          <span class="result-label" id="resultLabel">AUTHENTIC</span>
+        </div>
+        <div class="result-score-wrap">
+          <span class="score-label">Confidence Score</span>
+          <span class="score-value" id="scoreValue">—</span>
+        </div>
+      </div>
+
+      <div class="result-bar-wrap">
+        <div class="result-bar-track">
+          <div class="result-bar-fill" id="resultBarFill"></div>
+        </div>
+        <span class="result-bar-pct" id="resultBarPct">0%</span>
+      </div>
+
+      <div class="result-detail">
+        <div class="detail-row">
+          <span class="detail-key">Status</span>
+          <span class="detail-val" id="detailStatus">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Analysis Time</span>
+          <span class="detail-val" id="detailTime">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Hash Match</span>
+          <span class="detail-val" id="detailHash">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Metadata Integrity</span>
+          <span class="detail-val" id="detailMeta">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">AI Model</span>
+          <span class="detail-val">SportShield-v3.1</span>
+        </div>
+      </div>
+
+      <div class="result-explanation" id="resultExplanation">
+        <p id="explanationText">—</p>
+      </div>
+
+      <div class="result-watermark">
+        <div class="wm-preview-label">Watermark Applied</div>
+        <div class="wm-badge">🔏 Digital Signature Embedded</div>
+      </div>
+
+      <button class="btn-reset" id="resetBtn">Analyze Another File</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>Why <span class="gradient-text">SportShield AI</span>?</h2>
+      <p>Enterprise-grade protection built specifically for the sports industry.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h3>Pixel-Level Analysis</h3>
+        <p>Deep forensic inspection detects even the most subtle manipulations at the pixel level.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-Time Speed</h3>
+        <p>Get results in under 3 seconds. Built for broadcast-speed workflows and live events.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>AI Deepfake Detection</h3>
+        <p>Our neural network is trained on millions of sports assets to catch AI-generated fakes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔏</div>
+        <h3>Digital Watermarking</h3>
+        <p>Embed invisible watermarks that survive compression and sharing across platforms.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Confidence Scoring</h3>
+        <p>Every result includes a detailed confidence score with breakdown across detection layers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Chain of Custody</h3>
+        <p>Immutable audit trail for every asset. Know who touched your media and when.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-container about-grid">
+    <div class="about-text">
+      <h2>Built for the <span class="gradient-text">Sports Industry</span></h2>
+      <p>From match highlights to athlete images, sports media is one of the most vulnerable categories of digital content. Fake scores, manipulated replays, and deepfake athlete imagery threaten the integrity of sport.</p>
+      <p>SportShield AI was built to give broadcasters, leagues, and rights holders a fast, reliable way to verify every piece of content before it reaches fans.</p>
+      <div class="about-tags">
+        <span class="tag">Broadcasters</span>
+        <span class="tag">Sports Leagues</span>
+        <span class="tag">News Agencies</span>
+        <span class="tag">Social Platforms</span>
+        <span class="tag">Athletes</span>
+        <span class="tag">Rights Holders</span>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-card glass-card">
+        <div class="about-card-icon">🏆</div>
+        <div class="about-card-text">
+          <strong>Trusted by Leagues</strong>
+          <span>Protecting media across 40+ sports organizations worldwide.</span>
+        </div>
+      </div>
+      <div class="about-card glass-card">
+        <div class="about-card-icon">📡</div>
+        <div class="about-card-text">
+          <strong>Broadcast Ready</strong>
+          <span>API integrations with all major broadcast and streaming platforms.</span>
+        </div>
+      </div>
+      <div class="about-card glass-card">
+        <div class="about-card-icon">🌍</div>
+        <div class="about-card-text">
+          <strong>Global Coverage</strong>
+          <span>Deployed across 120+ countries with 99.9% uptime SLA.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <span class="logo-text">SportShield <span class="logo-ai">AI</span></span>
+      <p>Protecting the integrity of sports media worldwide.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">API Docs</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SportShield AI. All rights reserved.</span>
+    <span>Built with ❤️ for fair sport.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
